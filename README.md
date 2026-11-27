@@ -17,10 +17,10 @@ official idealo MCP server.
 ```bash
 git clone https://github.com/ghazalna/Agentic-Hackathon-idealo.git budgetbasket && cd budgetbasket
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python login.py    
+.venv/bin/python login.py        # opens the browser for the idealo MCP login, runs a test search
 ```
 
-
+The idealo MCP login is free (Trial tier) and is **not** your idealo.de website account.
 
 ## Run
 
@@ -65,7 +65,8 @@ Results are cached for 10 minutes, and changing only the "Need it by" date doesn
 * The access token lasts 1 hour. The app saves its expiry and idealo's token endpoint, so a new
   process refreshes it with the stored refresh token instead of asking you to log in again.
   (The MCP SDK alone doesn't do this, and idealo answers an expired token with HTTP 403.)
-* Error messages show idealo's real HTTP status and message, but tokens, JWTs and URL query
+* Errors in the app show the HTTP status and a short, sanitized summary of idealo's message
+  (never raw response bodies, raw exception text or stack traces). Tokens, JWTs and URL query
   parameters are masked before anything is shown in the app or written to a log.
 
 ## Code quality
