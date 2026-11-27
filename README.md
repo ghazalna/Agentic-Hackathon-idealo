@@ -74,3 +74,21 @@ Results are cached for 10 minutes, and changing only the "Need it by" date doesn
 Checked with [Norma by Quality Clouds](https://norma.qualityclouds.com): the scan's issues
 (file handling, `assert` used for runtime checks, `print()` instead of logging, naive datetimes,
 global state) were fixed.
+
+### Norma policy
+
+Applied in Norma to this repository: **Files agents must not change** (agent policy).
+
+| Path | Why it's protected |
+|---|---|
+| `oauth.json` | Holds OAuth tokens; coding agents must never create or change it in the repo. |
+| `.gitignore` | Keeps `oauth.json` and the virtualenv out of GitHub; agents must not remove those rules. |
+
+Any coding agent connected to Norma's MCP server is warned when it tries to change these files.
+
+The goal behind it is wider than Norma can check today, so the code enforces the rest itself:
+tokens, JWTs and OAuth URL values (`code`, `state`, `code_challenge`) never appear in source code,
+logs or messages shown to users. Tokens live outside the repo in `~/.budgetbasket/oauth.json`
+(owner-only permissions), and `redact()` and `summarize()` in `idealo_client.py` turn server errors
+into the HTTP status plus a short, sanitized summary (never raw response bodies, raw exception text
+or stack traces).
