@@ -1,0 +1,5 @@
+mcp==2.3.0
+streamlit==1.67.0
+pandas
+pillow
+numpy
