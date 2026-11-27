@@ -15,12 +15,12 @@ official idealo MCP server.
 ## Setup (once)
 
 ```bash
-git clone <this repo URL> budgetbasket && cd budgetbasket
+git clone (https://github.com/ghazalna/Agentic-Hackathon-idealo.git) budgetbasket && cd budgetbasket
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python login.py        # opens the browser for the idealo MCP login, runs a test search
+.venv/bin/python login.py        
 ```
 
-The idealo MCP login is free (Trial tier) and is **not** your idealo.de website account.
+
 
 ## Run
 
