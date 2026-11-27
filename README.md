@@ -15,9 +15,9 @@ official idealo MCP server.
 ## Setup (once)
 
 ```bash
-git clone (https://github.com/ghazalna/Agentic-Hackathon-idealo.git) budgetbasket && cd budgetbasket
+git clone https://github.com/ghazalna/Agentic-Hackathon-idealo.git budgetbasket && cd budgetbasket
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python login.py        
+.venv/bin/python login.py    
 ```
 
 
