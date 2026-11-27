@@ -1,0 +1,56 @@
+# BudgetBasket 🧺
+
+Enter up to 15 things you need, a budget in euros (shipping included) and, optionally, the date
+you need them by. BudgetBasket builds five baskets from **live idealo.de offers**: best use of
+budget, cheapest, best rated, best quality and fastest delivery. Every product shows its price
+including shipping and the date it arrives by. Data comes from idealo.de (marketplace DE) via the
+official idealo MCP server.
+
+## Setup (once)
+
+```bash
+cd ~/budgetbasket
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python login.py        # opens the browser for the idealo MCP login, runs a test search
+```
+
+## Run
+
+```bash
+.venv/bin/streamlit run app.py
+```
+
+## How it works
+
+1. `search_products` without a price limit to find which category the need belongs to (e.g. *Laptop* →
+   Notebooks) and what it normally costs. If the term doesn't point to one category (e.g. a typo), the
+   app says so instead of guessing.
+2. `search_products` again, only in that category, with `maxPrice` = budget (available only). Results
+   priced far below the normal price (parts, accessories) are dropped. Keeps the top 3. If none are
+   left, the app shows "nothing found" for that need at this price.
+3. `get_product_offers` once per candidate (first page of offers). Keeps the cheapest offer (price plus
+   `minShippingCost`) and, if another offer arrives sooner, the fastest one too. "Arrives by" is the
+   offer's `lateDeliveryDate`.
+4. Optional "Need it by" date: drops offers that might arrive later or have no delivery date.
+5. Builds one basket per goal, each within budget:
+   * **Best use of budget**: as close to the budget as possible (to the cent).
+   * **Cheapest**: lowest total incl. shipping.
+   * **Best rated**: highest user ratings, shrunk towards 4.0 when there are few reviews.
+   * **Best quality**: best test grades (1.0 = best; no grade counts as 4.0).
+   * **Fastest delivery**: earliest date by which everything has arrived, then cheapest.
+
+   If nothing fits, shows the cheapest combination and how far over budget it is.
+6. Optional: `get_product_price_history` once per product that ends up in any basket, as price context.
+
+A run uses about 5 MCP calls per need plus up to one price-history call per chosen product
+(roughly 75–120 for 15 needs), at most ~2.5 calls per second (Trial limit: 3/s, 500/day).
+Results are cached for 10 minutes, and changing only the "Need it by" date doesn't call idealo again.
+
+## Auth and secrets
+
+* OAuth 2.0 with PKCE and Dynamic Client Registration via the MCP Python SDK. There are no keys
+  or passwords in the code.
+* idealo only allows the loopback callback `http://localhost:6274/callback` (the port from the
+  official guide), so port 6274 must be free during login.
+* Tokens are cached in `~/.budgetbasket/oauth.json` (mode 600) and refreshed automatically.
+  Delete that file to log out.
