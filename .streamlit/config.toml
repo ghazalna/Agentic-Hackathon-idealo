@@ -1,0 +1,35 @@
+# BudgetBasket look: idealo brand colours (navy #083761, orange #FF6600).
+# Light and dark variants; Streamlit follows the viewer's system setting by default.
+
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+baseRadius = "0.75rem"
+buttonRadius = "0.6rem"
+metricValueFontWeight = 700
+metricValueFontSize = "1.85rem"
+
+[theme.light]
+primaryColor = "#FF6600"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#E8EEF5"
+textColor = "#0B1F33"
+borderColor = "#D3DCE7"
+linkColor = "#083761"
+blueColor = "#083761"
+greenColor = "#1E8E5A"
+orangeColor = "#FF6600"
+chartCategoricalColors = ["#083761", "#FF6600", "#3C8DD6", "#1E9E8F", "#8A9BB0"]
+
+[theme.dark]
+primaryColor = "#FF7A1F"
+backgroundColor = "#0A1727"
+secondaryBackgroundColor = "#12243A"
+textColor = "#E8EEF5"
+borderColor = "#22384F"
+linkColor = "#7FB2E5"
+blueColor = "#7FB2E5"
+greenColor = "#4CC38A"
+orangeColor = "#FF8A3D"
+chartCategoricalColors = ["#7FB2E5", "#FF8A3D", "#4FA3F0", "#3CC0AE", "#A9B8CA"]
