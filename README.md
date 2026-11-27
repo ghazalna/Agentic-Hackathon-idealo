@@ -6,13 +6,21 @@ budget, cheapest, best rated, best quality and fastest delivery. Every product s
 including shipping and the date it arrives by. Data comes from idealo.de (marketplace DE) via the
 official idealo MCP server.
 
+## Requirements
+
+* Python 3.11 or newer
+* A desktop browser on the same machine (for the one-time idealo MCP login)
+* Port 6274 free during login
+
 ## Setup (once)
 
 ```bash
-cd ~/budgetbasket
+git clone <this repo URL> budgetbasket && cd budgetbasket
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python login.py        # opens the browser for the idealo MCP login, runs a test search
 ```
+
+The idealo MCP login is free (Trial tier) and is **not** your idealo.de website account.
 
 ## Run
 
@@ -52,5 +60,16 @@ Results are cached for 10 minutes, and changing only the "Need it by" date doesn
   or passwords in the code.
 * idealo only allows the loopback callback `http://localhost:6274/callback` (the port from the
   official guide), so port 6274 must be free during login.
-* Tokens are cached in `~/.budgetbasket/oauth.json` (mode 600) and refreshed automatically.
-  Delete that file to log out.
+* Tokens are cached in `~/.budgetbasket/oauth.json` (mode 600), outside the project folder, so
+  they can't be committed. Delete that file to log out.
+* The access token lasts 1 hour. The app saves its expiry and idealo's token endpoint, so a new
+  process refreshes it with the stored refresh token instead of asking you to log in again.
+  (The MCP SDK alone doesn't do this, and idealo answers an expired token with HTTP 403.)
+* Error messages show idealo's real HTTP status and message, but tokens, JWTs and URL query
+  parameters are masked before anything is shown in the app or written to a log.
+
+## Code quality
+
+Checked with [Norma by Quality Clouds](https://norma.qualityclouds.com): the scan's issues
+(file handling, `assert` used for runtime checks, `print()` instead of logging, naive datetimes,
+global state) were fixed.
