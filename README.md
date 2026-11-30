@@ -6,6 +6,9 @@ budget, cheapest, best rated, best quality and fastest delivery. Every product s
 including shipping and the date it arrives by. Data comes from idealo.de (marketplace DE) via the
 official idealo MCP server.
 
+video :https://www.loom.com/share/09ab10b3f8ff46b5834995a7ef885e47
+
+
 ## Requirements
 
 * Python 3.11 or newer
